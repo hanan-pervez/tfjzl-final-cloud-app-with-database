@@ -93,7 +93,9 @@ class Question(models.Model):
         all_answers = self.choice_set.filter(is_correct=True).count()
         selected_correct = self.choice_set.filter(is_correct=True, id__in=selected_ids).count()
         selected_wrong = self.choice_set.filter(is_correct=False, id__in=selected_ids).count()
-        return all_answers == selected_correct and selected_wrong == 0
+        if all_answers == selected_correct and selected_wrong == 0:
+            return True
+        return False
 
 
 class Choice(models.Model):

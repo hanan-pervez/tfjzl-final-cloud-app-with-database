@@ -1,13 +1,5 @@
 from django.contrib import admin
-from .models import (
-    Course,
-    Lesson,
-    Instructor,
-    Learner,
-    Question,
-    Choice,
-    Submission,
-)
+from .models import Course, Lesson, Instructor, Learner, Question, Choice, Submission
 
 
 class LessonInline(admin.StackedInline):
